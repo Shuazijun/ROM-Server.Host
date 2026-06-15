@@ -8,6 +8,25 @@
 
 ---
 
+## 平台支持
+
+| 场景 | 支持情况 |
+|------|----------|
+| **运行（生产部署）** | **仅 Linux x86_64** |
+| **原生 Windows 运行** | **不支持** |
+| **macOS / ARM Linux 运行** | **未验证，不建议** |
+| **Windows 上编译源码** | 支持（需本地 `server/` 放置游戏 DLL 作编译引用） |
+
+**运行仅支持 Linux x86_64 的原因：**
+
+- Steam App `4763510` 官方专用服 depot 为 **Linux**，包含 `linux64/steamclient.so` 等原生库
+- 启动需设置 `LD_LIBRARY_PATH`（见 Release 包内 `start.sh`），依赖 Linux 动态链接器
+- 宿主虽为 .NET 8 托管程序，但运行时加载原版 `Server.dll` / `CandideServer.dll` 及上述原生组件，**无法在 Windows 上直接 `dotnet ROM-Server.Host.dll` 联机开服**
+
+在 Windows 上开发时，可在 **WSL2（Linux x86_64）** 或 Linux VPS / 翼龙面板容器中部署运行；Windows 本机仅用于编译与调试源码。
+
+---
+
 ## 知识产权与第三方资源（必读）
 
 **本仓库仅包含 ROM-Server.Host 自研源码，不包含、不捆绑、不分发任何 Romestead 游戏文件。**
@@ -72,9 +91,9 @@ Romestead 及专用服相关程序集、资源版权归 **Beartwigs** 所有。�
 
 ## 前置条件
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（构建）
-- [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（运行）
-- 已通过官方渠道获取的 Romestead 专用服（Steam App `4763510`）
+- **运行环境**：**Linux x86_64** + [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
+- **编译环境**（可选）：任意支持 .NET 8 SDK 的系统（含 Windows）
+- 已通过官方渠道获取的 Romestead **Linux** 专用服（Steam App `4763510`）
 - 专用服默认监听 **UDP 8050**
 
 ---
@@ -142,9 +161,12 @@ dotnet publish ROM-Server.Host/ROM-Server.Host.csproj -c Release -o ./publish
 
 ## 部署与运行
 
-将 `publish/` 中的宿主 DLL **复制到已部署的官方专用服根目录**（与 `Server.dll`、`Content/` 同级），然后：
+> **平台**：以下步骤适用于 **Linux x86_64**。不支持在原生 Windows 上运行专用服。
+
+将 `publish/` 中的宿主 DLL **复制到已部署的官方专用服根目录**（与 `Server.dll`、`Content/`、`linux64/` 同级），然后：
 
 ```bash
+export LD_LIBRARY_PATH="$PWD:$PWD/linux64"
 dotnet ROM-Server.Host.dll
 ```
 
@@ -217,6 +239,7 @@ ROM-Server.Host.dll
 
 ## 已知限制
 
+- **运行平台仅限 Linux x86_64**；无 Windows / macOS 专用服官方包，不可跨平台运行
 - 克隆后**不能**直接 `dotnet build`，须先本地引入游戏 DLL
 - 游戏大版本更新后，Harmony 补丁可能需要适配
 - SteamID 永久权限在 IP 直连环境下不可靠，建议使用 `authKeys` + `.auth`

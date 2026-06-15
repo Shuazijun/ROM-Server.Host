@@ -15,6 +15,13 @@
 
 本开源仓库仅分发 **ROM-Server.Host 自研源码**；与 Romestead 官方无隶属或合作关系。
 
+## 运行平台
+
+- 官方专用服（App `4763510`）为 **Linux x86_64** depot，含 `linux64/*.so`
+- **仅可在 Linux x86_64 上运行**（裸机、Docker、翼龙面板、WSL2 等 Linux 环境）
+- **不支持**在原生 Windows 或 macOS 上启动 `dotnet ROM-Server.Host.dll` 开服
+- 在 Windows 上可将本目录 DLL 仅用于**编译引用**；运行请使用 Linux 部署目录
+
 ## 本地准备步骤
 
 1. 在**本目录**（`server/`，与 `ROM-Server.Host/` 同级）放入官方专用服文件
@@ -36,7 +43,8 @@
 Steam App ID：**4763510**（Romestead Dedicated Server）
 
 ```bash
-steamcmd +login anonymous \
+# SteamCMD 须指定 Linux 平台（在 Windows 上下载时尤其重要）
+steamcmd +@sSteamCmdForcePlatformType linux +login anonymous \
   +app_license_request 4763510 \
   +app_update 4763510 validate \
   +quit
