@@ -1,6 +1,8 @@
 # Build outputs
 **/bin/
 **/obj/
+publish/
+releases/
 
 # Romestead game binaries — obtain locally via Steam; never commit or redistribute
 server/*
