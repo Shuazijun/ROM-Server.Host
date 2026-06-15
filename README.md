@@ -232,6 +232,13 @@ ROM-Server.Host.dll
 
 ---
 
+## 作者
+
+- **Shuazi233** — [GitHub](https://github.com/Shuazijun)
+- 联系：1773838406@qq.com
+
+---
+
 ## License
 
 本项目**源码**以 MIT 或作者指定许可证发布（请在发布时补充 `LICENSE` 文件）。
