@@ -1,0 +1,16 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Romestead game binaries — obtain locally via Steam; never commit or redistribute
+server/*
+!server/README.md
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db

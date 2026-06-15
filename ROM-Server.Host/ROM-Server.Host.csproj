@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ROMServer.Host</RootNamespace>
+    <AssemblyName>ROM-Server.Host</AssemblyName>
+    <Version>0.6.6</Version>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <NoWarn>$(NoWarn);CA2252</NoWarn>
+  </PropertyGroup>
+
+  <!-- 优先 ../server（独立仓库），回退 ../../server（monorepo src/ 子目录） -->
+  <PropertyGroup>
+    <ServerLibPath Condition="Exists('$(MSBuildThisFileDirectory)..\server\CandideServer.dll')">..\server\</ServerLibPath>
+    <ServerLibPath Condition="'$(ServerLibPath)' == ''">..\..\server\</ServerLibPath>
+  </PropertyGroup>
+
+  <!--
+    编译期引用：须由开发者通过 Steam 等官方渠道自行获取 Romestead 专用服 DLL，
+    放入 server/ 目录。Private=false，不随构建输出复制。勿将游戏文件提交仓库。
+    详见 ../server/README.md
+  -->
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="CandideServer">
+      <HintPath>$(ServerLibPath)CandideServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Shared">
+      <HintPath>$(ServerLibPath)Shared.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LiteNetLib">
+      <HintPath>$(ServerLibPath)LiteNetLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(ServerLibPath)MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RiptideNetworking">
+      <HintPath>$(ServerLibPath)RiptideNetworking.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
