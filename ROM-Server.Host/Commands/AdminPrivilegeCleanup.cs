@@ -7,9 +7,13 @@ internal static class AdminPrivilegeCleanup
 {
     public static void OnDisconnect(ServerJoinedPlayerModel joined)
     {
+        var hadPrivileges = HadPrivilegedSessionState(joined.Id);
         RevokeAll(joined);
-        Console.WriteLine(
-            $"[ROM-Server] Admin privileges revoked on disconnect: {joined.CharacterModel.Character.Name} (player {joined.Id})");
+        if (hadPrivileges)
+        {
+            Console.WriteLine(
+                $"[ROM-Server] Admin privileges revoked on disconnect: {joined.CharacterModel.Character.Name} (player {joined.Id})");
+        }
     }
 
     public static void OnJoin(ServerJoinedPlayerModel joined)
@@ -25,6 +29,11 @@ internal static class AdminPrivilegeCleanup
         if (!SpeedService.TryGetMultiplier(joined.Id, out _))
             SpeedService.RevokeEffects(joined);
     }
+
+    private static bool HadPrivilegedSessionState(int playerId)
+        => TempAuthService.IsAuthenticated(playerId)
+           || GodModeService.IsEnabled(playerId)
+           || SpeedService.TryGetMultiplier(playerId, out _);
 
     private static void RevokeAll(ServerJoinedPlayerModel joined)
     {

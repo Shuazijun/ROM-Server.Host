@@ -2,7 +2,7 @@
 
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Harmony](https://img.shields.io/badge/Harmony-2.3.3-blue)](https://github.com/pardeike/Harmony)
-[![Version](https://img.shields.io/badge/version-0.6.6-green)](ROM-Server.Host/ROM-Server.Host.csproj)
+[![Version](https://img.shields.io/badge/version-0.6.7-green)](ROM-Server.Host/ROM-Server.Host.csproj)
 
 为 [Romestead](https://store.steampowered.com/app/1805320/Romestead/) 官方专用服（Steam App **4763510**）提供的 **.NET 8 Harmony 补丁宿主**。在不修改原版 `Server.dll` 的前提下，扩展游戏内 `.指令`、控制台命令、YAML 配置、权限、封禁、MOTD 与定时公告等功能。
 

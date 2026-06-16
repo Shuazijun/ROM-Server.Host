@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>ROMServer.Host</RootNamespace>
     <AssemblyName>ROM-Server.Host</AssemblyName>
-    <Version>0.6.6</Version>
+    <Version>0.6.7</Version>
     <EnablePreviewFeatures>true</EnablePreviewFeatures>
     <NoWarn>$(NoWarn);CA2252</NoWarn>
   </PropertyGroup>
